@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { Resend } from "resend";
 import { contactSchema } from "@/lib/validators";
 import { checkRateLimit, sanitizeText } from "@/lib/security";
 
@@ -39,11 +40,22 @@ export async function POST(request: NextRequest) {
 
     // 3. Verificación silenciosa de Honeypot anti-bots
     if (parsed.data.website && parsed.data.website.length > 0) {
-      // Respondemos 200 OK para no alertar al bot, pero descartamos el envío
       return NextResponse.json({ success: true }, { status: 200 });
     }
 
-    // 4. Sanitización de datos
+    // 4. Verificar configuración del proveedor de correo
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Servicio de correo no configurado en el servidor.",
+        },
+        { status: 500 }
+      );
+    }
+
+    // 5. Sanitización de datos
     const cleanPayload = {
       name: sanitizeText(parsed.data.name),
       email: sanitizeText(parsed.data.email),
@@ -51,17 +63,37 @@ export async function POST(request: NextRequest) {
       receivedAt: new Date().toISOString(),
     };
 
-    // Aquí puedes integrar Resend (https://resend.com) usando process.env.RESEND_API_KEY
-    console.info("[Secure Contact Endpoint] Validated payload:", {
-      from: cleanPayload.email,
-      name: cleanPayload.name,
-      timestamp: cleanPayload.receivedAt,
+    // 6. Envío seguro con Resend
+    const resend = new Resend(apiKey);
+    const { error } = await resend.emails.send({
+      from: "Portafolio <onboarding@resend.dev>",
+      to: ["chilajuan2003@gmail.com"],
+      replyTo: cleanPayload.email,
+      subject: `[Portafolio] Nuevo mensaje de ${cleanPayload.name}`,
+      text: [
+        `Nombre: ${cleanPayload.name}`,
+        `Correo: ${cleanPayload.email}`,
+        `Fecha: ${cleanPayload.receivedAt}`,
+        "",
+        "Mensaje:",
+        cleanPayload.message,
+      ].join("\n"),
     });
+
+    if (error) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "No se pudo enviar el mensaje en este momento.",
+        },
+        { status: 502 }
+      );
+    }
 
     return NextResponse.json(
       {
         success: true,
-        message: "Mensaje procesado de forma segura.",
+        message: "Mensaje enviado correctamente.",
       },
       { status: 200 }
     );
