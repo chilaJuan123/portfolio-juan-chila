@@ -48,7 +48,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
           solution:
             "Diseño de un flujo estructurado que combina reconocimiento automatizado, análisis de superficie web y agentes de IA para priorizar hallazgos y traducir reportes técnicos en guías accionables de remediación.",
           impact:
-            "Ponencia seleccionada en congresos académicos de Ciberseguridad, IA y Blockchain, incluyendo el Encuentro Académico REDIS (Bogotá, 2026).",
+            "Ponencia seleccionada en el Encuentro Académico REDIS (Bogotá, 2026) - AI-Native Development Platforms.",
           stack: ["Python", "Linux", "IA Nativa", "Auditoría Web", "OWASP", "SQLi"],
           architecture: {
             overview:
@@ -64,6 +64,141 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
               "Procesamiento mediante prompts estructurados de IA para generar planes de endurecimiento.",
             ],
             deployment: "Entornos aislados en Linux con scripts automatizados en Python.",
+          },
+        },
+        {
+          id: "futbolytics",
+          title: "Futbolytics – FIFA World Cup Live Dashboard",
+          category: "Full-Stack & AI-Native Engineering",
+          status: "En Producción",
+          summary:
+            "Dashboard interactivo del FIFA World Cup con datos en tiempo real: tabla de grupos, calendario de partidos, goleadores, llave eliminatoria, comparador de selecciones y perfiles de jugadores.",
+          problem:
+            "Centralizar estadísticas competitivas en vivo, cruces eliminatorios y comparativas entre selecciones en una interfaz ágil sin latencia de consulta.",
+          solution:
+            "Arquitectura desacoplada con frontend en React + TypeScript y backend en FastAPI consumiendo Football-Data.org y TheSportsDB, desarrollado como laboratorio de ingeniería asistida por IA (Cursor) con revisión técnica y validación end-to-end.",
+          impact:
+            "Demostración práctica de cómo la IA acelera el ciclo de desarrollo sin reemplazar el criterio técnico ni el ownership del producto en producción.",
+          stack: [
+            "React",
+            "TypeScript",
+            "Vite",
+            "Tailwind CSS",
+            "TanStack Query",
+            "Python",
+            "FastAPI",
+          ],
+          architecture: {
+            overview:
+              "Separación limpia entre cliente SPA reactivo (React, Vite, TanStack Query) y servicio REST en Python/FastAPI encargado de normalizar respuestas de APIs deportivas externas.",
+            securityControls: [
+              "Aplicación previa a la especialización aplicada en ciberseguridad (pendiente de endurecimiento integral).",
+              "Aislamiento básico de claves de API en variables de entorno del servidor FastAPI.",
+              "Oportunidad de mejora identificada: implementar validación estricta con esquemas en servidor, rate limiting y cabeceras HTTP defensivas.",
+            ],
+            dataFlow: [
+              "Consumo y normalización de endpoints externos (Football-Data.org y TheSportsDB).",
+              "Caché inteligente y sincronización en cliente mediante TanStack Query.",
+            ],
+            deployment:
+              "Frontend en Vercel (https://futbolytics-mu.vercel.app) y Backend en Render. Código: https://github.com/chilaJuan123/futbolytics",
+          },
+        },
+        {
+          id: "portfolio-devsecops",
+          title: "Portafolio Profesional Bilingüe & Pipeline DevSecOps",
+          category: "Full-Stack & DevSecOps",
+          status: "En Producción",
+          summary:
+            "Portafolio técnico bilingüe (ES/EN) construido con Next.js 16 y TypeScript, respaldado por un pipeline automatizado de calidad y análisis estático de seguridad.",
+          problem:
+            "Presentar proyectos y decisiones de arquitectura con rigor profesional asegurando que el propio sitio cumpla estándares de seguridad, validación de entradas y entrega continua.",
+          solution:
+            "Modelado estricto en TypeScript con capa de contenido desacoplada, endpoint de contacto protegido y flujo CI/CD con auditoría de dependencias, CodeQL y SonarCloud.",
+          impact:
+            "Quality Gate aprobado en SonarCloud con calificación A en seguridad y despliegue automático sin caídas en Vercel.",
+          stack: [
+            "Next.js 16",
+            "TypeScript",
+            "Tailwind CSS v4",
+            "Zod",
+            "Resend",
+            "GitHub Actions",
+            "CodeQL",
+            "SonarCloud",
+          ],
+          architecture: {
+            overview:
+              "Arquitectura modular basada en App Router de Next.js con internacionalización dinámica (ES/EN) y rutas API serverless.",
+            securityControls: [
+              "Validación de esquemas en servidor con Zod y sanitización de entradas.",
+              "Rate Limiting por IP y campo Honeypot silencioso contra bots.",
+              "Análisis estático continuo con CodeQL, SonarCloud y bloqueo de dependencias con npm ci.",
+            ],
+            dataFlow: [
+              "Validación y limpieza de payloads en /api/contact antes del despacho.",
+              "Entrega transaccional de correos en texto plano mediante Resend API.",
+            ],
+            deployment:
+              "Despliegue continuo en Vercel desde rama protegida main. Código: https://github.com/chilaJuan123/portfolio-juan-chila",
+          },
+        },
+        {
+          id: "pibbo",
+          title: "Pibbo – Plataforma Web & Arquitectura Frontend",
+          category: "Desarrollo Front-End",
+          status: "En Producción",
+          summary:
+            "Landing page desarrollada de principio a fin para Pibbo, startup que ofrece software todo-en-uno para que negocios gestionen pedidos digitales, presencia online y reportes sin comisiones por pedido.",
+          problem:
+            "Comunicar con claridad la propuesta de valor frente a plataformas con altas comisiones y estructurar una web comercial escalable, rápida y bilingüe.",
+          solution:
+            "Diseño de experiencia e implementación modular en React + TypeScript (hero, problemas, soluciones, comparativa, planes y contacto) con internacionalización ES/EN, animaciones y validación de formulario bajo mentoría técnica.",
+          impact:
+            "Consolidación de buenas prácticas en React, organización de código y criterio de arquitectura para escalar aplicaciones frontend reales.",
+          stack: ["React", "TypeScript", "Tailwind CSS", "i18n (ES/EN)", "Vercel"],
+          architecture: {
+            overview:
+              "Arquitectura frontend basada en secciones modulares reutilizables con soporte bilingüe nativo y enfoque mobile-first.",
+            securityControls: [
+              "Desarrollo temprano previo a la formación aplicada en ciberseguridad (controles de seguridad básicos).",
+              "Validación inicial de campos en el formulario de contacto desde el cliente.",
+              "Oportunidad de mejora identificada: añadir validación y sanitización en servidor, protección anti-bots (honeypot) y cabeceras CSP/HSTS.",
+            ],
+            dataFlow: [
+              "Gestión centralizada de diccionarios de contenido para cambio instantáneo ES/EN.",
+              "Validación de estado de formulario y retroalimentación visual al usuario.",
+            ],
+            deployment: "Despliegue continuo en Vercel (https://pibbo-client.vercel.app/lobby) con control de versiones en Git.",
+          },
+        },
+        {
+          id: "claro-churn-eda",
+          title: "Análisis Exploratorio de Datos (EDA) & Modelado de Churn",
+          category: "Ciencia de Datos & Analítica",
+          status: "En Producción",
+          summary:
+            "Pipeline analítico de alto rendimiento en Python (Polars) y SQL para exploración de grandes volúmenes de registros y preparación de variables para predicción temprana de churn.",
+          problem:
+            "El análisis de comportamiento en migraciones prepago a pospago requería procesar millones de registros con alta eficiencia para detectar patrones tempranos de cancelación.",
+          solution:
+            "Extracción controlada desde bases de datos SQL y ejecución de Análisis Exploratorio de Datos (EDA) utilizando Polars para limpieza, cruce de variables e ingeniería de características.",
+          impact:
+            "Identificación de variables críticas de riesgo de fuga y entrega de datasets limpios y estructurados para el entrenamiento del modelo predictivo de retención.",
+          stack: ["Python", "Polars", "SQL", "EDA", "Feature Engineering", "Machine Learning"],
+          architecture: {
+            overview:
+              "Flujo analítico orientado a procesamiento columnar de alta velocidad con Polars sobre extracciones estructuradas desde motores SQL corporativos.",
+            securityControls: [
+              "Extracción controlada bajo lineamientos estrictos de confidencialidad corporativa.",
+              "Validación de integridad referencial, manejo de nulos y deduplicación de registros.",
+            ],
+            dataFlow: [
+              "Consulta y extracción segmentada de históricos de clientes en SQL.",
+              "Procesamiento vectorizado, análisis estadístico y detección de anomalías con Polars.",
+              "Generación de variables predictivas (features) para estimación de riesgo de churn.",
+            ],
+            deployment: "Entorno analítico en Python sobre infraestructura corporativa.",
           },
         },
         {
@@ -122,35 +257,6 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
             deployment: "Contenerización con Docker Compose para servicios web y base de datos.",
           },
         },
-        {
-          id: "claro-automation",
-          title: "Automatización Operativa & Analítica de Churn",
-          category: "Ingeniería de Datos & Automatización",
-          status: "En Producción",
-          summary:
-            "Suite de flujos automatizados en Python/Power Automate y pipeline analítico en SQL para la gestión masiva de registros y modelado predictivo de retención.",
-          problem:
-            "Procesos operativos repetitivos sobre grandes volúmenes de registros generaban cuellos de botella y riesgo de error humano en reportes críticos.",
-          solution:
-            "Automatización de tres flujos operativos de punta a punta, extracción controlada desde SQL y análisis exploratorio (EDA) para alimentar un modelo predictivo de churn.",
-          impact:
-            "Reducción significativa en tiempos de ejecución operativa, trazabilidad total de datos y soporte directo a decisiones comerciales con Power BI.",
-          stack: ["Python", "Pandas", "SQL", "Power Automate", "Power BI", "Machine Learning"],
-          architecture: {
-            overview:
-              "Pipeline ETL automatizado que extrae, valida y transforma registros corporativos desde motores SQL hacia tableros ejecutivos y datasets de entrenamiento.",
-            securityControls: [
-              "Extracción controlada bajo lineamientos estrictos de confidencialidad corporativa.",
-              "Validación de integridad, deduplicación y trazabilidad en cada etapa de carga.",
-            ],
-            dataFlow: [
-              "Ingesta y limpieza automatizada con scripts en Python y Power Automate.",
-              "Ingeniería de características y EDA para estimación de riesgo de migración pospago.",
-              "Visualización de KPIs operativos en Power BI.",
-            ],
-            deployment: "Ejecución programada en entorno empresarial Windows/SQL Server.",
-          },
-        },
       ],
     },
     experienceSection: {
@@ -165,7 +271,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
           highlights: [
             "Desarrollé soluciones de software en Python y flujos en Power Automate para automatizar procesos operativos internos, reduciendo tiempos de ejecución y minimizando errores manuales.",
             "Diseñé e integré consultas optimizadas y procesos de extracción controlada en bases de datos SQL para el manejo de grandes volúmenes de información, asegurando integridad y confidencialidad.",
-            "Participé en análisis exploratorio de datos (EDA) y preparación de información para un modelo predictivo de churn, además de construir tableros de seguimiento en Power BI.",
+            "Ejecuté análisis exploratorio de datos (EDA) con Polars y preparación de variables para un modelo predictivo de churn temprano.",
           ],
         },
         {
@@ -175,7 +281,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
           location: "Bogotá, Colombia",
           highlights: [
             "Diseño una metodología de evaluación de seguridad y pentesting para PYMES (PYMETS) que integra plataformas de IA nativas para automatizar la detección básica de vulnerabilidades web (como inyección SQL) y el endurecimiento de servidores.",
-            "Presenté resultados de investigación en congresos académicos de Ciberseguridad, IA y Blockchain, incluyendo el Encuentro Académico REDIS (Bogotá, octubre 2026).",
+            "Presenté resultados de investigación en modalidad póster en el Encuentro Académico REDIS (Bogotá, octubre 2026) sobre plataformas de desarrollo AI-Native.",
           ],
         },
       ],
@@ -197,11 +303,11 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
         },
         {
           title: "Lenguajes y Frameworks",
-          items: ["Python", "TypeScript", "JavaScript", "React", "Next.js", "PHP", "SQL", "HTML5 / CSS3"],
+          items: ["Python", "TypeScript", "JavaScript", "React", "Next.js", "FastAPI", "SQL", "HTML5 / CSS3"],
         },
         {
           title: "Bases de Datos y Analítica",
-          items: ["PostgreSQL", "SQL Server", "MySQL", "Power BI", "Pandas", "Excel Avanzado", "EDA"],
+          items: ["PostgreSQL", "SQL Server", "MySQL", "Polars", "EDA", "Power BI", "Excel Avanzado"],
         },
         {
           title: "Infraestructura y Herramientas",
@@ -325,7 +431,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
           solution:
             "Engineered a structured workflow combining automated reconnaissance, web surface analysis, and AI agents to prioritize findings and generate actionable remediation steps.",
           impact:
-            "Selected speaker at Cybersecurity, AI, and Blockchain academic conferences, including the REDIS Academic Symposium (Bogotá, 2026).",
+            "Paper selected for the REDIS Academic Meeting (Bogotá, 2026) – AI-Native Development Platforms.",
           stack: ["Python", "Linux", "Native AI", "Web Auditing", "OWASP", "SQLi"],
           architecture: {
             overview:
@@ -341,6 +447,141 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
               "Structured AI prompt pipelines translating logs into server hardening guides.",
             ],
             deployment: "Isolated Linux environments orchestrated with Python automation scripts.",
+          },
+        },
+        {
+          id: "futbolytics",
+          title: "Futbolytics – FIFA World Cup Live Dashboard",
+          category: "Full-Stack & AI-Native Engineering",
+          status: "Production",
+          summary:
+            "Interactive FIFA World Cup dashboard featuring real-time group standings, match schedules, top scorers, knockout brackets, national team comparisons, and player profiles.",
+          problem:
+            "Centralizing live tournament standings, knockout brackets, and national team comparisons into a responsive interface without query bottlenecks.",
+          solution:
+            "Decoupled architecture pairing a React + TypeScript frontend with a FastAPI backend integrating Football-Data.org and TheSportsDB, built as an AI-assisted engineering case study (Cursor) with thorough code review and end-to-end validation.",
+          impact:
+            "Demonstrates how AI accelerates the software lifecycle without replacing technical judgment or end-to-end product ownership.",
+          stack: [
+            "React",
+            "TypeScript",
+            "Vite",
+            "Tailwind CSS",
+            "TanStack Query",
+            "Python",
+            "FastAPI",
+          ],
+          architecture: {
+            overview:
+              "Clean separation between a reactive SPA client (React, Vite, TanStack Query) and a Python/FastAPI REST layer normalizing external sports APIs.",
+            securityControls: [
+              "Legacy build developed prior to applied cybersecurity specialization (pending comprehensive security hardening).",
+              "Basic isolation of third-party API keys within FastAPI server environment variables.",
+              "Identified hardening roadmap: enforce strict server-side schema validation, IP rate limiting, and defensive HTTP security headers.",
+            ],
+            dataFlow: [
+              "Ingestion and normalization of Football-Data.org and TheSportsDB endpoints.",
+              "Smart client-side caching and synchronization via TanStack Query.",
+            ],
+            deployment:
+              "Frontend on Vercel (https://futbolytics-mu.vercel.app) and Backend on Render. Source: https://github.com/chilaJuan123/futbolytics",
+          },
+        },
+        {
+          id: "portfolio-devsecops",
+          title: "Bilingual Professional Portfolio & DevSecOps Pipeline",
+          category: "Full-Stack & DevSecOps",
+          status: "Production",
+          summary:
+            "Bilingual (ES/EN) technical portfolio built with Next.js 16 and TypeScript, backed by an automated quality and static security analysis pipeline.",
+          problem:
+            "Showcasing software architecture decisions while ensuring the platform itself enforces strict input validation, security headers, and continuous delivery.",
+          solution:
+            "Strict TypeScript data modeling with a decoupled content layer, hardened contact endpoint, and CI/CD workflows running dependency audits, CodeQL, and SonarCloud.",
+          impact:
+            "Passed SonarCloud Quality Gate with an 'A' Security Rating and zero-downtime automated deployments on Vercel.",
+          stack: [
+            "Next.js 16",
+            "TypeScript",
+            "Tailwind CSS v4",
+            "Zod",
+            "Resend",
+            "GitHub Actions",
+            "CodeQL",
+            "SonarCloud",
+          ],
+          architecture: {
+            overview:
+              "Modular Next.js App Router architecture featuring dynamic ES/EN internationalization and serverless API routes.",
+            securityControls: [
+              "Server-side schema validation with Zod and input sanitization.",
+              "IP-based rate limiting and silent honeypot anti-bot protection.",
+              "Continuous static analysis via CodeQL, SonarCloud, and locked npm ci installs.",
+            ],
+            dataFlow: [
+              "Payload validation and sanitization in /api/contact prior to dispatch.",
+              "Transactional plain-text email delivery via Resend API.",
+            ],
+            deployment:
+              "Continuous deployment on Vercel from protected main branch. Source: https://github.com/chilaJuan123/portfolio-juan-chila",
+          },
+        },
+        {
+          id: "pibbo",
+          title: "Pibbo – Web Platform & Frontend Architecture",
+          category: "Front-End Engineering",
+          status: "Production",
+          summary:
+            "End-to-end landing page built for Pibbo, an all-in-one software startup enabling businesses to manage digital orders, online presence, and reporting with zero per-order commissions.",
+          problem:
+            "Clearly communicating a commission-free value proposition while structuring a scalable, responsive, and bilingual commercial web experience.",
+          solution:
+            "UX design and modular React + TypeScript implementation (hero, problem/solution blocks, comparison, pricing plans, and contact) featuring ES/EN internationalization, animations, and form validation under peer mentorship.",
+          impact:
+            "Solidified React best practices, clean component organization, and architectural judgment for scaling real-world frontend applications.",
+          stack: ["React", "TypeScript", "Tailwind CSS", "i18n (ES/EN)", "Vercel"],
+          architecture: {
+            overview:
+              "Component-based frontend architecture organized into reusable sections with native bilingual support and mobile-first responsiveness.",
+            securityControls: [
+              "Early-stage project built prior to applied cybersecurity training (baseline security controls).",
+              "Initial client-side field validation on the contact form.",
+              "Identified hardening roadmap: implement server-side validation/sanitization, anti-bot mitigation (honeypot), and strict CSP/HSTS headers.",
+            ],
+            dataFlow: [
+              "Centralized content dictionaries enabling instant ES/EN locale switching.",
+              "Controlled form state management with real-time user feedback.",
+            ],
+            deployment: "CContinuous deployment on Vercel (https://pibbo-client.vercel.app/lobby) with Git version control.",
+          },
+        },
+        {
+          id: "claro-churn-eda",
+          title: "Exploratory Data Analysis (EDA) & Churn Modeling",
+          category: "Data Science & Analytics",
+          status: "Production",
+          summary:
+            "High-performance analytical pipeline in Python (Polars) and SQL for exploring large customer datasets and engineering features for early churn prediction.",
+          problem:
+            "Analyzing prepaid-to-postpaid migration behavior required processing millions of records efficiently to uncover early cancellation signals.",
+          solution:
+            "Controlled SQL data extraction paired with Exploratory Data Analysis (EDA) powered by Polars for high-speed cleansing, joins, and feature engineering.",
+          impact:
+            "Identified key churn risk indicators and delivered clean, structured datasets to train the predictive retention model.",
+          stack: ["Python", "Polars", "SQL", "EDA", "Feature Engineering", "Machine Learning"],
+          architecture: {
+            overview:
+              "High-throughput columnar analytical workflow built with Polars over structured extractions from enterprise SQL engines.",
+            securityControls: [
+              "Controlled data extraction adhering to strict corporate confidentiality policies.",
+              "Referential integrity checks, null handling, and record deduplication.",
+            ],
+            dataFlow: [
+              "Segmented historical customer extraction via optimized SQL queries.",
+              "Vectorized processing, statistical profiling, and outlier detection with Polars.",
+              "Predictive feature generation for postpaid churn risk scoring.",
+            ],
+            deployment: "Python analytical environment over enterprise infrastructure.",
           },
         },
         {
@@ -399,35 +640,6 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
             deployment: "Multi-container setup via Docker Compose for web services and database.",
           },
         },
-        {
-          id: "claro-automation",
-          title: "Enterprise Process Automation & Churn Analytics",
-          category: "Data Engineering & Automation",
-          status: "Production",
-          summary:
-            "Automated workflows in Python/Power Automate and SQL data pipelines supporting high-volume record management and predictive churn modeling.",
-          problem:
-            "Repetitive manual operations across massive customer datasets created bottlenecks and human-error risks in critical reporting.",
-          solution:
-            "Automated three end-to-end operational workflows, engineered controlled SQL extractions, and performed EDA for a postpaid migration churn model.",
-          impact:
-            "Significant reduction in operational turnaround times, full data traceability, and executive decision support via Power BI.",
-          stack: ["Python", "Pandas", "SQL", "Power Automate", "Power BI", "Machine Learning"],
-          architecture: {
-            overview:
-              "Automated ETL pipeline extracting, validating, and transforming corporate records from SQL engines into executive dashboards and ML training datasets.",
-            securityControls: [
-              "Controlled data extraction adhering to strict corporate confidentiality policies.",
-              "Automated integrity checks, deduplication, and audit logging across stages.",
-            ],
-            dataFlow: [
-              "Scheduled ingestion and cleansing via Python scripts and Power Automate.",
-              "Feature engineering and EDA for postpaid churn risk scoring.",
-              "Real-time KPI visualization in Power BI.",
-            ],
-            deployment: "Scheduled enterprise execution over Windows / SQL Server environments.",
-          },
-        },
       ],
     },
     experienceSection: {
@@ -442,7 +654,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
           highlights: [
             "Developed Python software solutions and Power Automate workflows to automate internal operational processes, cutting execution times and minimizing manual errors.",
             "Designed and integrated optimized SQL queries and controlled extraction pipelines for large-scale datasets, ensuring data integrity and confidentiality.",
-            "Executed exploratory data analysis (EDA) and data preparation for a predictive churn model while building Power BI dashboards for business tracking.",
+            "Executed exploratory data analysis (EDA) with Polars and feature preparation for an early churn predictive model.",
           ],
         },
         {
@@ -452,7 +664,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
           location: "Bogotá, Colombia",
           highlights: [
             "Designing an SME-focused security assessment and pentesting methodology (PYMETS) integrating native AI platforms to automate basic web vulnerability detection (such as SQL injection) and server hardening.",
-            "Presented research outcomes at Cybersecurity, AI, and Blockchain conferences, including the REDIS Academic Symposium (Bogotá, October 2026).",
+            "Presented poster research outcomes at the REDIS Academic Symposium (Bogotá, October 2026) on AI-Native Development Platforms.",
           ],
         },
       ],
@@ -474,11 +686,11 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
         },
         {
           title: "Languages & Frameworks",
-          items: ["Python", "TypeScript", "JavaScript", "React", "Next.js", "PHP", "SQL", "HTML5 / CSS3"],
+          items: ["Python", "TypeScript", "JavaScript", "React", "Next.js", "FastAPI", "SQL", "HTML5 / CSS3"],
         },
         {
           title: "Databases & Analytics",
-          items: ["PostgreSQL", "SQL Server", "MySQL", "Power BI", "Pandas", "Advanced Excel", "EDA"],
+          items: ["PostgreSQL", "SQL Server", "MySQL", "Polars", "EDA", "Power BI", "Advanced Excel"],
         },
         {
           title: "Infrastructure & Tools",
